@@ -1,110 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#000000">
-<title>TG_@Cricinsider365</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-body{font-family:Poppins,sans-serif;margin:0;background:#000;color:#fff;text-align:center}
-.container{width:90%;max-width:1200px;margin:30px auto}
-.title-box{display:inline-block;background:#ff5722;padding:10px 20px;border-radius:10px;margin-bottom:20px}
-.title-box h1{font-size:1.8em;margin:0}
-.telegram-box{margin-bottom:25px}
-.telegram-button{display:inline-block;padding:12px 20px;background:#0088cc;color:white;font-size:1.1em;font-weight:bold;border-radius:8px;text-decoration:none}
-.matches-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.match-card{background:rgba(255,255,255,.12);border-radius:12px;overflow:hidden;transition:.3s}
-.match-card:hover{transform:translateY(-5px)}
-.match-card a{text-decoration:none;color:inherit;display:block}
-.logo-box{width:100%;height:280px;background:#151515}
-.logo-box img{width:100%;height:100%;object-fit:cover}
-.match-details{padding:15px}
-.match-title{font-size:1.2em;font-weight:bold;margin-bottom:10px}
-.match-status{font-weight:bold;padding:5px 12px;border-radius:5px;display:inline-block;margin-bottom:10px}
-.live{background:#ff1e56;color:#fff}
-.upcoming{background:#ffd700;color:#000}
-.match-time{font-size:.9em;color:#eee}
-.loader{display:flex;justify-content:center;align-items:center;height:200px}
-.loader div{width:40px;height:40px;border:4px solid #555;border-top-color:white;border-radius:50%;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.error{color:#ff5252;padding:30px}
-@media(max-width:600px){.container{width:94%;margin:20px auto}.matches-grid{grid-template-columns:1fr}.logo-box{height:240px}.title-box h1{font-size:1.4em}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TG_@Cricinsider365</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #000; /* Solid black background */
+      color: #fff; 
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto;
+    }
+
+    /* Title Box */
+    .title-box {
+      display: inline-block;
+      background-color: #ff5722; /* Dark Orange */
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      margin-bottom: 20px;
+    }
+
+    .title-box h1 {
+      font-size: 1.8em;
+      font-weight: bold;
+      margin: 0;
+      color: #fff; /* White text */
+      text-transform: uppercase;
+    }
+
+    /* Telegram Button */
+    .telegram-box {
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .telegram-button {
+      display: block;
+      padding: 12px 20px;
+      background-color: #0088cc;
+      color: white;
+      font-size: 1.2em;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .telegram-button:hover {
+      background-color: #0077b5;
+      transform: scale(1.05);
+    }
+
+    /* Matches Grid */
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      justify-content: center;
+    }
+
+    /* Match Card */
+    .match-card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .match-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .match-card a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    /* Logo Box */
+    .logo-box {
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .match-details {
+      padding: 15px;
+    }
+
+    .match-title {
+      font-size: 1.3em;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .match-status {
+      font-size: 1em;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .live {
+      background: #ff1e56;
+      color: #fff;
+    }
+
+    .upcoming {
+      background: #ffd700;
+      color: #000;
+    }
+
+    .match-time {
+      font-size: 0.9em;
+      color: #eee;
+    }
+
+    /* Loader Animation */
+    .loader {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200px;
+    }
+
+    .loader div {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-<div class="title-box"><h1>FANCODE MATCHES</h1></div>
-<div class="telegram-box">
-<a href="https://t.me/+IhSW51QysxU3NzY1" class="telegram-button" target="_blank" rel="noopener">Join Our Telegram</a>
-</div>
-<div id="loader" class="loader"><div></div></div>
-<div id="matches" class="matches-grid" style="display:none"></div>
-<div id="error" class="error" style="display:none"></div>
-</div>
-<script>
-const apiUrl="https://raw.githubusercontent.com/doctor-8trange/zyphx8/refs/heads/main/data/fancode.m3u";
-const matchesContainer=document.getElementById("matches");
-const loader=document.getElementById("loader");
-const errorBox=document.getElementById("error");
+  <div class="container">
+    <!-- Title Box -->
+    <div class="title-box">
+      <h1>FANCODE MATCHES</h1>
+    </div>
 
-async function fetchMatches(){
-try{
-loader.style.display="flex";
-errorBox.style.display="none";
-const response=await fetch(apiUrl,{cache:"no-store"});
-if(!response.ok)throw new Error("API error: "+response.status);
-const rawData=await response.text();
-let data;
-try{data=JSON.parse(rawData)}catch(e){throw new Error("API is not valid JSON")}
-const matches=data.matches;
-if(!Array.isArray(matches))throw new Error("Matches not found");
-matchesContainer.innerHTML="";
-if(matches.length===0)matchesContainer.textContent="No matches available";
-matches.forEach(match=>{
-const card=document.createElement("div");
-card.className="match-card";
-const link=document.createElement("a");
-link.href="https://fancodee1.pages.dev/Fc?url="+encodeURIComponent(match.adfree_url||"");
-link.target="_blank";
-link.rel="noopener noreferrer";
-const logo=document.createElement("div");
-logo.className="logo-box";
-const img=document.createElement("img");
-img.src=match.src||"";
-img.alt=match.title||"Match";
-img.loading="lazy";
-logo.appendChild(img);
-const details=document.createElement("div");
-details.className="match-details";
-const title=document.createElement("div");
-title.className="match-title";
-title.textContent=match.title||"Match";
-const status=document.createElement("div");
-status.className="match-status "+(String(match.status).toLowerCase()==="live"?"live":"upcoming");
-status.textContent=match.status||"Upcoming";
-const time=document.createElement("div");
-time.className="match-time";
-time.textContent=match.startTime||"";
-details.append(title,status,time);
-link.append(logo,details);
-card.appendChild(link);
-matchesContainer.appendChild(card);
-});
-matchesContainer.style.display="grid";
-}catch(error){
-console.error(error);
-if(!matchesContainer.children.length){
-errorBox.textContent="Unable to load matches. Please try again later.";
-errorBox.style.display="block";
-}
-}finally{
-loader.style.display="none";
-}
-}
-fetchMatches();
-setInterval(fetchMatches,200000);
-</script>
+    <!-- Telegram Button -->
+    <div class="telegram-box">
+      <a href="https://t.me/+IhSW51QysxU3NzY1" class="telegram-button" target="_blank">Join Our Telegram</a>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="loader"><div></div></div>
+
+    <!-- Matches Grid -->
+    <div id="matches" class="matches-grid" style="display: none;"></div>
+  </div>
+
+  <script>
+    const apiUrl = "https://raw.githubusercontent.com/abid58b/FanCodePlaylist/refs/heads/main/fancode.json";
+async function fetchMatches() {
+      try {
+        document.getElementById("loader").style.display = "flex";
+        document.getElementById("matches").style.display = "none";
+
+        const response = await fetch(apiUrl);
+        const data = await response.json();
+        const matches = data.matches;
+        const matchesContainer = document.getElementById("matches");
+
+        matchesContainer.innerHTML = "";
+
+        matches.forEach((match) => {
+          const matchCard = document.createElement("div");
+          matchCard.className = "match-card";
+
+          let statusClass = match.status.toLowerCase() === "live" ? "live" : "upcoming";
+
+          matchCard.innerHTML = 
+            <a href="https://insiderlive1.free.nf/?videoUrl=${encodeURIComponent(match.adfree_url)}" target="_blank">
+              <div class="logo-box">
+                <img src="${match.src}" alt="${match.title}">
+              </div>
+              <div class="match-details">
+                <div class="match-title">${match.title}</div>
+                <div class="match-status ${statusClass}">${match.status}</div>
+                <div class="match-time">${match.startTime}</div>
+              </div>
+            </a>
+          ;
+
+          matchesContainer.appendChild(matchCard);
+        });
+
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("matches").style.display = "grid";
+
+      } catch (error) {
+        console.error("Error fetching match data:", error);
+      }
+    }
+
+    setInterval(fetchMatches, 200000);
+    fetchMatches();
+  </script>
 </body>
 </html>

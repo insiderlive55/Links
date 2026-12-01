@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TG__@Cricinsider365</title>
   <style>
-    /* General Styles */
     body {
       font-family: 'Poppins', sans-serif;
       margin: 0;
       padding: 0;
-      background-color: #000; /* Solid black background */
-      color: #fff; 
+      background-color: #000;
+      color: #fff;
       text-align: center;
     }
 
@@ -21,10 +20,9 @@
       margin: 30px auto;
     }
 
-    /* Title Box */
     .title-box {
       display: inline-block;
-      background-color: #ff5722; /* Dark Orange */
+      background-color: #ff5722;
       padding: 10px 20px;
       border-radius: 10px;
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
@@ -35,11 +33,10 @@
       font-size: 1.8em;
       font-weight: bold;
       margin: 0;
-      color: #fff; /* White text */
+      color: #fff;
       text-transform: uppercase;
     }
 
-    /* Telegram Button */
     .telegram-box {
       display: inline-block;
       margin-bottom: 20px;
@@ -63,7 +60,6 @@
       transform: scale(1.05);
     }
 
-    /* Matches Grid */
     .matches-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -71,7 +67,6 @@
       justify-content: center;
     }
 
-    /* Match Card */
     .match-card {
       background: rgba(255, 255, 255, 0.15);
       border-radius: 12px;
@@ -92,7 +87,6 @@
       display: block;
     }
 
-    /* Logo Box */
     .logo-box {
       width: 100%;
       height: 300px;
@@ -140,7 +134,6 @@
       color: #eee;
     }
 
-    /* Loader Animation */
     .loader {
       display: flex;
       justify-content: center;
@@ -164,28 +157,28 @@
     }
   </style>
 </head>
+
 <body>
   <div class="container">
-    <!-- Title Box -->
+
     <div class="title-box">
       <h1>FANCODE MATCHES</h1>
     </div>
 
-    <!-- Telegram Button -->
     <div class="telegram-box">
       <a href="https://t.me/+IhSW51QysxU3NzY1" class="telegram-button" target="_blank">Join Our Telegram</a>
     </div>
 
-    <!-- Loader -->
     <div id="loader" class="loader"><div></div></div>
 
-    <!-- Matches Grid -->
     <div id="matches" class="matches-grid" style="display: none;"></div>
+
   </div>
 
   <script>
     const apiUrl = "https://raw.githubusercontent.com/abid58b/FanCodePlaylist/refs/heads/main/fancode.json";
-async function fetchMatches() {
+
+    async function fetchMatches() {
       try {
         document.getElementById("loader").style.display = "flex";
         document.getElementById("matches").style.display = "none";
@@ -203,7 +196,7 @@ async function fetchMatches() {
 
           let statusClass = match.status.toLowerCase() === "live" ? "live" : "upcoming";
 
-          matchCard.innerHTML = 
+          matchCard.innerHTML = `
             <a href="https://insiderlive1.free.nf/?videoUrl=${encodeURIComponent(match.adfree_url)}" target="_blank">
               <div class="logo-box">
                 <img src="${match.src}" alt="${match.title}">
@@ -214,7 +207,7 @@ async function fetchMatches() {
                 <div class="match-time">${match.startTime}</div>
               </div>
             </a>
-          ;
+          `;
 
           matchesContainer.appendChild(matchCard);
         });

@@ -1,227 +1,156 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TG__@Cricinsider365</title>
-  <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #000;
-      color: #fff;
-      text-align: center;
-    }
+.watch-button:hover {
+            background-color: #ffffff;
+            color: #FF5722;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
 
-    .container {
-      width: 90%;
-      max-width: 1200px;
-      margin: 30px auto;
-    }
+        .watch-button:active {
+            transform: translateY(2px);
+        }
 
-    .title-box {
-      display: inline-block;
-      background-color: #ff5722;
-      padding: 10px 20px;
-      border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-      margin-bottom: 20px;
-    }
+        .watch-button span {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
 
-    .title-box h1 {
-      font-size: 1.8em;
-      font-weight: bold;
-      margin: 0;
-      color: #fff;
-      text-transform: uppercase;
-    }
+        .watch-button:hover span {
+            transform: translateX(5px);
+        }
 
-    .telegram-box {
-      display: inline-block;
-      margin-bottom: 20px;
-    }
+        /* Footer styles */
+        .footer {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px; /* Space between content and footer */
+        }
 
-    .telegram-button {
-      display: block;
-      padding: 12px 20px;
-      background-color: #0088cc;
-      color: white;
-      font-size: 1.2em;
-      font-weight: bold;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: background 0.3s ease, transform 0.2s ease;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    }
+        .footer-button {
+            background-color: var(--button-bg);
+            color: white;
+            font-size: 16px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
 
-    .telegram-button:hover {
-      background-color: #0077b5;
-      transform: scale(1.05);
-    }
+        .footer-button:hover {
+            background-color: var(--button-hover-bg);
+        }
 
-    .matches-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      justify-content: center;
-    }
-
-    .match-card {
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 12px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      backdrop-filter: blur(10px);
-    }
-
-    .match-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
-    }
-
-    .match-card a {
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-
-    .logo-box {
-      width: 100%;
-      height: 300px;
-      overflow: hidden;
-    }
-
-    .logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .match-details {
-      padding: 15px;
-    }
-
-    .match-title {
-      font-size: 1.3em;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-
-    .match-status {
-      font-size: 1em;
-      font-weight: bold;
-      padding: 5px 10px;
-      border-radius: 5px;
-      display: inline-block;
-      margin-bottom: 10px;
-    }
-
-    .live {
-      background: #ff1e56;
-      color: #fff;
-    }
-
-    .upcoming {
-      background: #ffd700;
-      color: #000;
-    }
-
-    .match-time {
-      font-size: 0.9em;
-      color: #eee;
-    }
-
-    .loader {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 200px;
-    }
-
-    .loader div {
-      width: 40px;
-      height: 40px;
-      border: 4px solid rgba(255, 255, 255, 0.3);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-  </style>
+        .footer-text {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
 </head>
-
 <body>
-  <div class="container">
+    <!-- Title Box -->
+    <div class="title-box">FANCODE MATCHES</div>
 
-    <div class="title-box">
-      <h1>FANCODE MATCHES</h1>
+    <!-- Join Telegram Button -->
+    <a href="https://t.me/+IhSW51QysxU3NzY1" target="_blank" class="telegram-button">Join Our Telegram</a>
+
+    <!-- Theme Toggle Button with sun and moon icons -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-sun" id="sun-icon" style="display: none;"></i>
+        <i class="fas fa-moon" id="moon-icon" style="display: inline;"></i>
+    </button>
+
+    <!-- Links Container -->
+    <div id="link-container"></div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <button class="footer-button" onclick="toggleFooterText()">Copyright & Credit</button>
+        <div id="footer-text" class="footer-text" style="display: none;">
+            Important Information<br>
+            We do not own any material or streams here, All content and streams are provided by third-party sites & Belong To Their Respective Owners.<br>
+            API Credit: Toor
+        </div>
     </div>
 
-    <div class="telegram-box">
-      <a href="https://t.me/+IhSW51QysxU3NzY1" class="telegram-button" target="_blank">Join Our Telegram</a>
-    </div>
+    <script>
+        const m3uUrl = "https://raw.githubusercontent.com/doctor-8trange/zyphx8/refs/heads/main/data/fancode.m3u";
+        const linkPrefix = "http://fancodee1.pages.dev/Fc?url=";
 
-    <div id="loader" class="loader"><div></div></div>
+        async function fetchAndDisplayLinks() {
+            try {
+                const response = await fetch(m3uUrl);
+                const text = await response.text();
+                const lines = text.split('\n');
+                const container = document.getElementById("link-container");
 
-    <div id="matches" class="matches-grid" style="display: none;"></div>
+                let description = "";
+                let logoUrl = "";
 
-  </div>
+                lines.forEach(line => {
+                    line = line.trim();
 
-  <script>
-    const apiUrl = "https://raw.githubusercontent.com/doctor-8trange/zyphx8/refs/heads/main/data/fancode.m3u";
+                    if (line.startsWith("#EXTINF")) {
+                        const logoMatch = line.match(/tvg-logo="(.*?)"/);
+                        logoUrl = logoMatch ? logoMatch[1] : "";
+                        const descriptionMatch = line.match(/#EXTINF.*?,(.*)/);
+                        description = descriptionMatch ? descriptionMatch[1].trim() : "";
+                    } else if (line.startsWith("http")) {
+                        const linkContainer = document.createElement("div");
 
-    async function fetchMatches() {
-      try {
-        document.getElementById("loader").style.display = "flex";
-        document.getElementById("matches").style.display = "none";
+                        if (logoUrl) {
+                            const logoImg = document.createElement("img");
+                            logoImg.src = logoUrl;
+                            logoImg.alt = "Logo";
+                            logoImg.onclick = () => { 
+                                window.open(linkPrefix + encodeURIComponent(line), '_blank'); 
+                            };
+                            linkContainer.appendChild(logoImg);
+                        }
+const button = document.createElement("a");
+                        button.href = linkPrefix + encodeURIComponent(line);
+                        button.target = "_blank";
+                        button.textContent = "Click to Watch";
+                        button.className = "watch-button";
+                        linkContainer.appendChild(button);
 
-        const response = await fetch(apiUrl);
-        const data = await response.json();
-        const matches = data.matches;
-        const matchesContainer = document.getElementById("matches");
+                        container.appendChild(linkContainer);
 
-        matchesContainer.innerHTML = "";
+                        description = "";
+                        logoUrl = "";
+                    }
+                });
+            } catch (error) {
+                console.error("Error fetching M3U file:", error);
+            }
+        }
 
-        matches.forEach((match) => {
-          const matchCard = document.createElement("div");
-          matchCard.className = "match-card";
+        fetchAndDisplayLinks();
 
-          let statusClass = match.status.toLowerCase() === "live" ? "live" : "upcoming";
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute("data-theme");
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", newTheme);
 
-          matchCard.innerHTML = `
-            <a href="http://fancodee1.pages.dev/Fc?url=${encodeURIComponent(match.adfree_url)}" target="_blank">
-              <div class="logo-box">
-                <img src="${match.src}" alt="${match.title}">
-              </div>
-              <div class="match-details">
-                <div class="match-title">${match.title}</div>
-                <div class="match-status ${statusClass}">${match.status}</div>
-                <div class="match-time">${match.startTime}</div>
-              </div>
-            </a>
-          `;
+            // Toggle icons visibility
+            const sunIcon = document.getElementById("sun-icon");
+            const moonIcon = document.getElementById("moon-icon");
+            if (newTheme === "dark") {
+                sunIcon.style.display = "none";
+                moonIcon.style.display = "inline";
+            } else {
+                sunIcon.style.display = "inline";
+                moonIcon.style.display = "none";
+            }
+        }
 
-          matchesContainer.appendChild(matchCard);
-        });
+        function toggleFooterText() {
+            const footerText = document.getElementById("footer-text");
+            footerText.style.display = footerText.style.display === "none" ? "block" : "none";
+        }
+    </script>
 
-        document.getElementById("loader").style.display = "none";
-        document.getElementById("matches").style.display = "grid";
-
-      } catch (error) {
-        console.error("Error fetching match data:", error);
-      }
-    }
-
-    setInterval(fetchMatches, 200000);
-    fetchMatches();
-  </script>
 </body>
 </html>
